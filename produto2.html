@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOLETOM BRUTO - StreetWar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="logo">BLICK</div>
+    <nav class="main-nav">
+      <a href="index.html">VOLTAR À LOJA</a>
+    </nav>
+  </header>
+
+  <section class="produto-detalhe">
+    <div class="galeria">
+      <img src="hoddie.webp" alt="MOLETOM BRUTO" class="miniatura ativa">
+      <img src="hoddie2.webp" alt="MOLETOM BRUTO" class="miniatura">
+      <img src="hoddie3.webp" alt="MOLETOM BRUTO" class="miniatura">
+    </div>
+
+    <img src="hoddie.webp" alt="MOLETOM BRUTO" class="imagem-principal" id="imagemPrincipal">
+
+    <div class="produto-info">
+      <h1>MOLETOM BRUTO</h1>
+      <p class="preco">
+        <span class="preco-antigo">R$459,00</span>
+        <span class="preco-atual">R$389,00</span>
+      </p>
+      <p class="descricao">
+        Moletom BRUTO da linha StreetWar Premium. Produzido em algodão grosso 100%, 
+        acabamento reforçado e estampa em silk de alta durabilidade. 
+        Ideal para o frio urbano com estilo e presença.
+      </p>
+
+      <p class="pagamento">6x de R$64,83 sem juros</p>
+
+      <div class="selecao-opcoes">
+        <div class="cores">
+          <p><strong>Cor:</strong> Preto</p>
+          <div class="opcoes-cores">
+            <span class="cor preto ativo"></span>
+            <span class="cor cinza"></span>
+            <span class="cor bege"></span>
+          </div>
+        </div>
+
+        <div class="tamanhos">
+          <p><strong>Tamanho:</strong></p>
+          <div class="opcoes-tamanhos">
+            <button class="tam ativo">P</button>
+            <button class="tam">M</button>
+            <button class="tam">G</button>
+            <button class="tam">GG</button>
+          </div>
+        </div>
+
+        <div class="quantidade">
+          <p><strong>Quantidade:</strong></p>
+          <input type="number" min="1" value="1" class="input-qtd">
+        </div>
+      </div>
+
+      <button class="btn-comprar" id="btnComprar">COMPRAR</button>
+    </div>
+  </section>
+
+  <section class="descricao-produto">
+    <p>
+      O Moletom BRUTO foi desenvolvido com foco em durabilidade, conforto e design minimalista. 
+      Possui interior flanelado, punhos canelados e modelagem oversized. 
+      Cada peça é produzida em quantidade limitada.
+    </p>
+  </section>
+
+  <!-- Modal de compra -->
+  <div id="modal-compra" class="modal">
+    <div class="modal-content">
+      <h2>✅ Compra finalizada!</h2>
+      <p>Seu Moletom BRUTO será preparado em breve.</p>
+      <button id="fecharModal" class="btn-comprar">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    // troca de imagem da galeria
+    const miniaturas = document.querySelectorAll('.miniatura');
+    const imagemPrincipal = document.getElementById('imagemPrincipal');
+
+    miniaturas.forEach(mini => {
+      mini.addEventListener('click', () => {
+        document.querySelector('.miniatura.ativa').classList.remove('ativa');
+        mini.classList.add('ativa');
+        imagemPrincipal.src = mini.src;
+      });
+    });
+
+    // modal de compra
+    const btnComprar = document.getElementById("btnComprar");
+    const modal = document.getElementById("modal-compra");
+    const fechar = document.getElementById("fecharModal");
+
+    btnComprar.addEventListener("click", () => modal.style.display = "flex");
+    fechar.addEventListener("click", () => modal.style.display = "none");
+    window.addEventListener("click", e => { if (e.target === modal) modal.style.display = "none"; });
+  </script>
+
+</body>
+</html>
